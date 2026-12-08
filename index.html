@@ -1,0 +1,321 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NETRA | Robot Mission Control</title>
+
+    <!-- CSS File -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- JavaScript File -->
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+    <!-- HEADER PART -->
+    <header class="topbar">
+        <!-- Brand Logo -->
+        <div class="brand">
+            <div class="brand-logo">N</div>
+            <div>
+                <h1>NETRA</h1>
+                <p>ROBOT MISSION CONTROL</p>
+            </div>
+        </div>
+
+        <!-- Navigation Bar -->
+        <nav>
+            <a href="#dashboard">Dashboard</a>
+            <a href="#fleet">Fleet</a>
+            <a href="#telemetry">Telemetry</a>
+            <a href="#alerts">Alerts</a>
+        </nav>
+
+        <!-- Header Right Section -->
+        <div class="header-right">
+            <span class="online-dot"></span>
+            <span>SYSTEM ONLINE</span>
+            <strong id="clock">--:--:--</strong>
+            <button id="dispatch-open">+ Dispatch Mission</button>
+        </div>
+    </header>
+
+    <!-- MAIN DASHBOARD -->
+    <main class="page">
+        <!-- STATUS CARDS -->
+        <section class="rstatus-grid">
+            <!-- Rover Online Card -->
+            <article class="rstatus-card">
+                <span>ROVERS ONLINE</span>
+                <h2 id="online-count">6 / 6</h2>
+                <p>All rover units operational</p>
+            </article>
+
+            <!-- Average Battery Card -->
+            <article class="rstatus-card">
+                <span>AVERAGE BATTERY</span>
+                <h2 id="average-battery">75.3%</h2>
+                <p>Overall fleet battery level</p>
+            </article>
+
+            <!-- Open Alerts Card -->
+            <article class="rstatus-card">
+                <span>OPEN ALERTS</span>
+                <h2 id="alert-count">02</h2>
+                <p>Requires attention</p>
+            </article>
+
+            <!-- Distance Card -->
+            <article class="rstatus-card">
+                <span>DISTANCE TODAY</span>
+                <h2 id="distance">14.3 km</h2>
+                <p>Total simulated distance</p>
+            </article>
+        </section>
+
+        
+        <!-- USER REGISTRATION FORM -->
+        <section class="panel registration-panel" id="registration">
+
+            <div class="panel-title">
+                <div>
+                    <h2>User Registration</h2>
+                    <p>Create a NETRA mission control account</p>
+                </div>
+                <span class="live-tag">NEW USER</span>
+            </div>
+
+            <form id="registration-form">
+
+                <div class="form-grid">
+
+                    <!-- Username -->
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <input type="text" id="username"
+                            placeholder="Enter username" required>
+                        <small id="username-error"></small>
+                    </div>
+
+                    <!-- Email -->
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email"
+                            placeholder="Enter email address" required>
+                        <small id="email-error"></small>
+                    </div>
+
+                    <!-- Password -->
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password"
+                            placeholder="Enter password" required>
+                        <small id="password-error"></small>
+                    </div>
+
+                    <!-- Confirm Password -->
+                    <div class="form-group">
+                        <label for="confirm-password">Confirm Password</label>
+                        <input type="password" id="confirm-password"
+                            placeholder="Confirm password" required>
+                        <small id="confirm-error"></small>
+                    </div>
+
+                </div>
+
+                <p class="password-hint">
+                    Password must contain at least 8 characters,
+                    one uppercase letter, one number and one special symbol.
+                </p>
+
+                <button type="submit">Create Account</button>
+
+                <p id="form-message"></p>
+
+            </form>
+        </section>
+
+
+        <!-- FLEET OVERVIEW -->
+        <section id="dashboard" class="section-heading">
+            <div>
+                <h2>Fleet Overview</h2>
+                <p>Monitor all campus rover activities</p>
+            </div>
+            <span class="live-tag">● LIVE MONITORING</span>
+        </section>
+
+        <!-- FLEET MANAGEMENT -->
+        <section class="panel" id="fleet">
+            <!-- Panel Heading -->
+            <div class="panel-title">
+                <div>
+                    <h2>Fleet Management</h2>
+                    <p>Monitor and manage your rover units</p>
+                </div>
+
+                <!-- Search Bar -->
+                <input type="search" id="rover-search"
+                    placeholder="Search rover or zone..."
+                    aria-label="Search rover or zone">
+            </div>
+
+            <!-- Fleet Table -->
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ROVER ID</th>
+                            <th>ZONE</th>
+                            <th>STATUS</th>
+                            <th>BATTERY</th>
+                            <th>TEMPERATURE</th>
+                            <th>SONAR DISTANCE</th>
+                            <th>SPEED</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="fleet-body">
+                        <!-- Rover 01 -->
+                        <tr class="selected-row">
+                            <td>R-01</td>
+                            <td>Library</td>
+                            <td><span class="status-online">● Online</span></td>
+                            <td>88%</td>
+                            <td>32°C</td>
+                            <td>120 cm</td>
+                            <td>1.4 m/s</td>
+                        </tr>
+
+                        <!-- Rover 02 -->
+                        <tr>
+                            <td>R-02</td>
+                            <td>Admin Block</td>
+                            <td><span class="status-online">● Online</span></td>
+                            <td>78%</td>
+                            <td>35°C</td>
+                            <td>95 cm</td>
+                            <td>0.9 m/s</td>
+                        </tr>
+
+                        <!-- Rover 03 -->
+                        <tr>
+                            <td>R-03</td>
+                            <td>R&D Block</td>
+                            <td><span class="status-online">● Online</span></td>
+                            <td>65%</td>
+                            <td>38°C</td>
+                            <td>140 cm</td>
+                            <td>1.5 m/s</td>
+                        </tr>
+
+                        <!-- Rover 04 -->
+                        <tr>
+                            <td>R-04</td>
+                            <td>Hostel Gate</td>
+                            <td><span class="status-online">● Online</span></td>
+                            <td>84%</td>
+                            <td>33°C</td>
+                            <td>110 cm</td>
+                            <td>1.1 m/s</td>
+                        </tr>
+
+                        <!-- Rover 05 -->
+                        <tr>
+                            <td>R-05</td>
+                            <td>Food Court</td>
+                            <td><span class="status-warning">● Warning</span></td>
+                            <td>48%</td>
+                            <td>41°C</td>
+                            <td>75 cm</td>
+                            <td>0.7 m/s</td>
+                        </tr>
+
+                        <!-- Rover 06 -->
+                        <tr>
+                            <td>R-06</td>
+                            <td>Sports Arena</td>
+                            <td><span class="status-online">● Online</span></td>
+                            <td>89%</td>
+                            <td>31°C</td>
+                            <td>160 cm</td>
+                            <td>1.3 m/s</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Table Footer -->
+            <p class="table-note">
+                Showing 6 rover units | Sample demonstration data
+            </p>
+        </section>
+
+        
+            <!-- 3D ROVER SHOWCASE -->
+            <section class="panel rover-showcase" id="telemetry">
+
+                <div class="panel-title">
+                    <div>
+                        <h2>Rover Visualization</h2>
+                        <p>3D model and autonomous rover demonstration</p>
+                    </div>
+
+                    <span class="live-tag">ROVER PREVIEW</span>
+                </div>
+
+                <div class="rover-media-grid">
+
+                    <!-- 3D ROVER IMAGE -->
+                    <div class="media-card">
+
+                        <h3>3D Rover Model</h3>
+
+                        <img
+                            src="assets/rover-3d.jpeg"
+                            alt="NETRA 3D Rover Model"
+                            class="rover-image">
+
+                        <p>Three-dimensional rover design</p>
+
+                    </div>
+
+
+                    <!-- ROVER VIDEO -->
+                    <div class="media-card">
+
+                        <h3>Rover Animation / Demo</h3>
+
+                        <video
+                            class="rover-video"
+                            controls
+                            muted
+                            loop
+                            poster="assets/rover-3d.png">
+
+                            <source
+                                src="assets/rover-demo.mp4"
+                                type="video/mp4">
+
+                            Your browser does not support video playback.
+
+                        </video>
+
+                        <p>Autonomous rover movement demonstration</p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <p>NETRA © 2026 | Robot Mission Control System</p>
+            <p>Autonomous Campus Rover Monitoring</p>
+        </footer>
+    </main>
+</body>
+</html>
