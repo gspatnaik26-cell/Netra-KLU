@@ -89,6 +89,7 @@ if(dispatchButton)
 
     });
 }
+<<<<<<< HEAD
 
 
 /* ============================= */
@@ -268,3 +269,5 @@ registrationForm.addEventListener("submit", function(event) {
     }
 
 });
+=======
+>>>>>>> fbe26aa6ab3fc0cce52f4481b1e98f51008d9721
