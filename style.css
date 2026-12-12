@@ -401,64 +401,6 @@ tbody tr.selected-row {
 }
 
 /* ============================= */
-/* USER REGISTRATION FORM */
-/* ============================= */
-
-.registration-panel {
-    margin-bottom: 25px;
-}
-
-.form-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 22px;
-}
-
-.form-group {
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
-}
-
-.form-group label {
-    color: #dce8f8;
-    font-size: 12px;
-    font-weight: bold;
-}
-
-.form-group input {
-    background: #0b1627;
-    border: 1px solid #2a4262;
-    color: white;
-    padding: 13px;
-    border-radius: 7px;
-    outline: none;
-    font-size: 13px;
-}
-
-.form-group input:focus {
-    border-color: #438cff;
-}
-
-.form-group small {
-    color: #ff6b6b;
-    font-size: 11px;
-    min-height: 13px;
-}
-
-.password-hint {
-    font-size: 11px;
-    margin: 18px 0;
-}
-
-#form-message {
-    margin-top: 15px;
-    font-size: 13px;
-    font-weight: bold;
-}
-
-
-/* ============================= */
 /* ROVER IMAGE AND VIDEO */
 /* ============================= */
 
